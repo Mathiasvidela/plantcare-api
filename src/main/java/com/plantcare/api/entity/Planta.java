@@ -27,7 +27,7 @@ public class Planta {
     public Planta() {
     }
 
-    public Planta(String nombre, Integer edad, Boolean isDeleted, TipoPlanta tipoPlanta) {
+    public Planta(String nombre, Integer edad, TipoPlanta tipoPlanta) {
         this.nombre = nombre;
         this.edad = edad;
         this.isDeleted = false;

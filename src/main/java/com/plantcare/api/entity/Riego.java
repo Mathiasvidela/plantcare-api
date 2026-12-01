@@ -29,7 +29,7 @@ public class Riego {
     public Riego() {
     }
 
-    public Riego(LocalDate fechaRiego, Planta planta, Usuario usuario) {
+    public Riego(Planta planta, Usuario usuario) {
         this.fechaRiego = LocalDate.now();
         this.planta = planta;
         this.usuario = usuario;
