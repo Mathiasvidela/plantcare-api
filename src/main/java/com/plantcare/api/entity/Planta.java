@@ -30,10 +30,9 @@ public class Planta {
     public Planta(String nombre, Integer edad, Boolean isDeleted, TipoPlanta tipoPlanta) {
         this.nombre = nombre;
         this.edad = edad;
-        this.isDeleted = isDeleted;
+        this.isDeleted = false;
         this.tipoPlanta = tipoPlanta;
     }
-
 
 
     public Long getId() {
@@ -61,7 +60,7 @@ public class Planta {
         return isDeleted;
     }
 
-    public void setIsdeleted(Boolean isDeleted) {
+    public void setIsDeleted(Boolean isDeleted) {
         this.isDeleted = isDeleted;
     }
 
