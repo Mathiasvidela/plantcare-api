@@ -42,4 +42,13 @@ public class PlantaController {
         Planta plantaActualizada = plantaService.actualizarPlanta(id, request);
         return ResponseEntity.ok(plantaActualizada);
     }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> eliminarPlanta(@PathVariable Long id) {
+        plantaService.eliminarPlanta(id);
+        return ResponseEntity.noContent().build();
+    }
+
+
+
 }

@@ -72,7 +72,34 @@ public class PlantaService {
         planta.setTipoPlanta(tipo);
 
         return plantaRepository.save(planta);
-
-
     }
+
+
+    public void eliminarPlanta(Long id) {
+
+        Planta planta = plantaRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "La planta no existe"
+                ));
+
+        if (Boolean.TRUE.equals(planta.getIsDeleted())) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "La planta ya está eliminada"
+            );
+        }
+
+        planta.setIsDeleted(true);
+        plantaRepository.save(planta);
+    }
+
+
+
+
+
+
+
+
+
 }
