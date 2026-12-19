@@ -5,10 +5,9 @@ import com.plantcare.api.entity.Planta;
 import com.plantcare.api.service.PlantaService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/plantas")
@@ -27,6 +26,12 @@ public class PlantaController {
         Planta planta = plantaService.registrarPlanta(request);
         return ResponseEntity.status(HttpStatus.CREATED).body(planta);
 
+    }
+
+    @GetMapping
+    public ResponseEntity<List<Planta>> obtenerPlantasActivas() {
+        List<Planta> plantas = plantaService.obtenerPlantasActivas();
+        return ResponseEntity.ok(plantas);
     }
 
 
