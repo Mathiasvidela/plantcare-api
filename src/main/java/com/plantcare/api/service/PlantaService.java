@@ -44,4 +44,35 @@ public class PlantaService {
     public List<Planta> obtenerPlantasActivas(){
         return plantaRepository.findByIsDeletedFalse();
     }
+
+    public Planta actualizarPlanta(Long id, PlantaRequest request) {
+
+        Planta planta = plantaRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "La planta no existe"
+                ));
+
+        if (Boolean.TRUE.equals(planta.getIsDeleted())) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "La planta está eliminada y no se puede actualizar"
+            );
+        }
+
+        TipoPlanta tipo = tipoPlantaRepository
+                .findById(request.tipoPlantaId())
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "El tipo de planta no existe"
+                ));
+
+        planta.setNombre(request.nombre());
+        planta.setEdad(request.edad());
+        planta.setTipoPlanta(tipo);
+
+        return plantaRepository.save(planta);
+
+
+    }
 }

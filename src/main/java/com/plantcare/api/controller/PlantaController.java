@@ -34,5 +34,12 @@ public class PlantaController {
         return ResponseEntity.ok(plantas);
     }
 
-
+    @PutMapping("/{id}")
+    public ResponseEntity<Planta> actualizarPlanta(
+            @PathVariable Long id,
+            @RequestBody PlantaRequest request)
+    {
+        Planta plantaActualizada = plantaService.actualizarPlanta(id, request);
+        return ResponseEntity.ok(plantaActualizada);
+    }
 }
